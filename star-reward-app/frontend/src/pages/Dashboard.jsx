@@ -39,66 +39,66 @@ export default function Dashboard() {
   }
 
   return (
-    <div className="max-w-4xl mx-auto space-y-6">
+    <div className="max-w-4xl mx-auto space-y-4 md:space-y-6">
       {/* Begrüßung */}
-      <div className="bg-white rounded-2xl p-6 shadow-sm">
-        <h1 className="text-2xl font-bold text-gray-900">
+      <div className="bg-white rounded-2xl p-4 md:p-6 shadow-sm">
+        <h1 className="text-xl md:text-2xl font-bold text-gray-900">
           Hallo, {user?.firstName}! 👋
         </h1>
-        <p className="text-gray-600 mt-1">Verteilen Sie heute Anerkennung an Ihre Kollegen.</p>
+        <p className="text-gray-600 mt-1 text-sm md:text-base">Verteilen Sie heute Anerkennung an Ihre Kollegen.</p>
       </div>
 
       {/* Statistik-Karten */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div className="bg-white rounded-xl p-4 shadow-sm">
-          <div className="flex items-center gap-2 text-yellow-500 mb-2">
-            <Star className="h-5 w-5" fill="currentColor" />
-            <span className="text-sm font-medium">Verfügbar</span>
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
+        <div className="bg-white rounded-xl p-3 md:p-4 shadow-sm">
+          <div className="flex items-center gap-1.5 md:gap-2 text-yellow-500 mb-1 md:mb-2">
+            <Star className="h-4 w-4 md:h-5 md:w-5" fill="currentColor" />
+            <span className="text-xs md:text-sm font-medium">Verfügbar</span>
           </div>
-          <p className="text-2xl font-bold">{stats?.starsAvailable || 0}</p>
+          <p className="text-xl md:text-2xl font-bold">{stats?.starsAvailable || 0}</p>
           <p className="text-xs text-gray-500">von {stats?.monthlyBudget} diesen Monat</p>
         </div>
 
-        <div className="bg-white rounded-xl p-4 shadow-sm">
-          <div className="flex items-center gap-2 text-green-500 mb-2">
-            <TrendingUp className="h-5 w-5" />
-            <span className="text-sm font-medium">Erhalten</span>
+        <div className="bg-white rounded-xl p-3 md:p-4 shadow-sm">
+          <div className="flex items-center gap-1.5 md:gap-2 text-green-500 mb-1 md:mb-2">
+            <TrendingUp className="h-4 w-4 md:h-5 md:w-5" />
+            <span className="text-xs md:text-sm font-medium">Erhalten</span>
           </div>
-          <p className="text-2xl font-bold">{stats?.totalStarsReceived || 0}</p>
+          <p className="text-xl md:text-2xl font-bold">{stats?.totalStarsReceived || 0}</p>
           <p className="text-xs text-gray-500">Gesamt</p>
         </div>
 
-        <div className="bg-white rounded-xl p-4 shadow-sm">
-          <div className="flex items-center gap-2 text-blue-500 mb-2">
-            <Send className="h-5 w-5" />
-            <span className="text-sm font-medium">Vergeben</span>
+        <div className="bg-white rounded-xl p-3 md:p-4 shadow-sm">
+          <div className="flex items-center gap-1.5 md:gap-2 text-blue-500 mb-1 md:mb-2">
+            <Send className="h-4 w-4 md:h-5 md:w-5" />
+            <span className="text-xs md:text-sm font-medium">Vergeben</span>
           </div>
-          <p className="text-2xl font-bold">{stats?.starsGivenThisMonth || 0}</p>
+          <p className="text-xl md:text-2xl font-bold">{stats?.starsGivenThisMonth || 0}</p>
           <p className="text-xs text-gray-500">Diesen Monat</p>
         </div>
 
-        <div className="bg-white rounded-xl p-4 shadow-sm">
-          <div className="flex items-center gap-2 text-purple-500 mb-2">
-            <Gift className="h-5 w-5" />
-            <span className="text-sm font-medium">Einlösbar</span>
+        <div className="bg-white rounded-xl p-3 md:p-4 shadow-sm">
+          <div className="flex items-center gap-1.5 md:gap-2 text-purple-500 mb-1 md:mb-2">
+            <Gift className="h-4 w-4 md:h-5 md:w-5" />
+            <span className="text-xs md:text-sm font-medium">Einlösbar</span>
           </div>
-          <p className="text-2xl font-bold">{stats?.totalStarsReceived || 0}</p>
+          <p className="text-xl md:text-2xl font-bold">{stats?.totalStarsReceived || 0}</p>
           <p className="text-xs text-gray-500">Für Belohnungen</p>
         </div>
       </div>
 
       {/* Quick Actions */}
-      <div className="grid md:grid-cols-2 gap-4">
-        <Link to="/give-stars" className="bg-gradient-to-r from-yellow-400 to-orange-500 rounded-xl p-6 text-white card-hover">
-          <Star className="h-8 w-8 mb-2" fill="currentColor" />
-          <h3 className="font-bold text-lg">Sterne vergeben</h3>
-          <p className="text-sm opacity-90">Loben Sie einen Kollegen für tolle Arbeit</p>
+      <div className="grid grid-cols-2 gap-3 md:gap-4">
+        <Link to="/give-stars" className="bg-gradient-to-r from-yellow-400 to-orange-500 rounded-xl p-4 md:p-6 text-white card-hover">
+          <Star className="h-6 w-6 md:h-8 md:w-8 mb-1 md:mb-2" fill="currentColor" />
+          <h3 className="font-bold text-sm md:text-lg">Sterne vergeben</h3>
+          <p className="text-xs md:text-sm opacity-90 hidden sm:block">Loben Sie einen Kollegen für tolle Arbeit</p>
         </Link>
 
-        <Link to="/rewards" className="bg-gradient-to-r from-purple-500 to-pink-500 rounded-xl p-6 text-white card-hover">
-          <Gift className="h-8 w-8 mb-2" />
-          <h3 className="font-bold text-lg">Belohnungen einlösen</h3>
-          <p className="text-sm opacity-90">Tauschen Sie Ihre Sterne gegen Prämien</p>
+        <Link to="/rewards" className="bg-gradient-to-r from-purple-500 to-pink-500 rounded-xl p-4 md:p-6 text-white card-hover">
+          <Gift className="h-6 w-6 md:h-8 md:w-8 mb-1 md:mb-2" />
+          <h3 className="font-bold text-sm md:text-lg">Belohnungen einlösen</h3>
+          <p className="text-xs md:text-sm opacity-90 hidden sm:block">Tauschen Sie Ihre Sterne gegen Prämien</p>
         </Link>
       </div>
 

@@ -64,14 +64,14 @@ export default function Feedback() {
     <div className="max-w-lg mx-auto">
       <div className="bg-white rounded-2xl shadow-sm">
         {/* Header */}
-        <div className="p-6 border-b">
+        <div className="p-4 md:p-6 border-b">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center">
-              <MessageSquare className="h-6 w-6 text-blue-600" />
+            <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-blue-100 flex items-center justify-center flex-shrink-0">
+              <MessageSquare className="h-5 w-5 md:h-6 md:w-6 text-blue-600" />
             </div>
             <div>
-              <h1 className="text-xl font-bold">Anonymes Feedback</h1>
-              <p className="text-sm text-gray-500">Ihre Meinung ist uns wichtig</p>
+              <h1 className="text-lg md:text-xl font-bold">Anonymes Feedback</h1>
+              <p className="text-xs md:text-sm text-gray-500">Ihre Meinung ist uns wichtig</p>
             </div>
           </div>
         </div>
@@ -86,7 +86,7 @@ export default function Feedback() {
         </div>
 
         {/* Formular */}
-        <form onSubmit={handleSubmit} className="p-6 space-y-4">
+        <form onSubmit={handleSubmit} className="p-4 md:p-6 space-y-4">
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">Kategorie</label>
             <select
@@ -116,7 +116,7 @@ export default function Feedback() {
           <button
             type="submit"
             disabled={loading || message.length < 10}
-            className="w-full py-3 bg-primary-500 text-white font-semibold rounded-lg hover:bg-primary-600 disabled:opacity-50 flex items-center justify-center gap-2"
+            className="w-full py-3.5 bg-primary-500 text-white font-semibold rounded-xl hover:bg-primary-600 disabled:opacity-50 flex items-center justify-center gap-2 text-base"
           >
             <Send className="h-5 w-5" />
             {loading ? 'Wird gesendet...' : 'Anonym absenden'}

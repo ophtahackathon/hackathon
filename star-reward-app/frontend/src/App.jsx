@@ -18,6 +18,9 @@ import AdminDashboard from './pages/admin/AdminDashboard';
 import AdminRewards from './pages/admin/AdminRewards';
 import AdminUsers from './pages/admin/AdminUsers';
 import AdminFeedback from './pages/admin/AdminFeedback';
+import AdminTimeTec from './pages/admin/AdminTimeTec';
+import AdminDSGVO from './pages/admin/AdminDSGVO';
+import PrivacyPolicy from './pages/PrivacyPolicy';
 
 // Layout
 import Layout from './components/Layout';
@@ -48,6 +51,7 @@ function AppRoutes() {
       {/* Öffentliche Routen */}
       <Route path="/login" element={user ? <Navigate to="/dashboard" /> : <Login />} />
       <Route path="/register" element={user ? <Navigate to="/dashboard" /> : <Register />} />
+      <Route path="/privacy" element={<PrivacyPolicy />} />
       
       {/* Geschützte Routen */}
       <Route path="/" element={<ProtectedRoute><Layout /></ProtectedRoute>}>
@@ -65,6 +69,8 @@ function AppRoutes() {
         <Route path="admin/rewards" element={<ProtectedRoute adminOnly><AdminRewards /></ProtectedRoute>} />
         <Route path="admin/users" element={<ProtectedRoute adminOnly><AdminUsers /></ProtectedRoute>} />
         <Route path="admin/feedback" element={<ProtectedRoute adminOnly><AdminFeedback /></ProtectedRoute>} />
+        <Route path="admin/timetec" element={<ProtectedRoute adminOnly><AdminTimeTec /></ProtectedRoute>} />
+        <Route path="admin/dsgvo" element={<ProtectedRoute adminOnly><AdminDSGVO /></ProtectedRoute>} />
       </Route>
       
       {/* Fallback */}

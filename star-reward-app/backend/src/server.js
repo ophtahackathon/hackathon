@@ -176,9 +176,101 @@ app.use((err, req, res, next) => {
 
 async function startServer() {
     try {
-        // Datenbank-Verbindung testen
+        // Datenbank-Verbindung testen und Tabellen initialisieren
         getDatabase();
         console.log('✅ Datenbankverbindung hergestellt');
+        
+        // Automatische Tabellen-Initialisierung beim Start
+        const { initializeDatabase } = require('./utils/initDatabase');
+        try {
+            // Nur Tabellen erstellen, nicht den ganzen Init-Prozess mit closeDatabase
+            const { dbRun, dbGet } = require('./models/database');
+            const bcrypt = require('bcryptjs');
+            const { v4: uuidv4 } = require('uuid');
+            
+            // Prüfe ob users-Tabelle existiert
+            const tableExists = await dbGet("SELECT name FROM sqlite_master WHERE type='table' AND name='users'");
+            if (!tableExists) {
+                console.log('📋 Erstelle fehlende Datenbank-Tabellen...');
+                // Tabellen aus initDatabase SQL erstellen
+                const createTablesSQL = `
+                CREATE TABLE IF NOT EXISTS users (
+                    id TEXT PRIMARY KEY, email TEXT UNIQUE NOT NULL, password_hash TEXT NOT NULL,
+                    first_name TEXT NOT NULL, last_name TEXT NOT NULL, profile_image TEXT DEFAULT NULL,
+                    bio TEXT DEFAULT '', practice_name TEXT NOT NULL, practice_location TEXT NOT NULL,
+                    role TEXT DEFAULT 'user' CHECK(role IN ('user', 'admin', 'dpo')),
+                    stars_received INTEGER DEFAULT 0, stars_given_this_month INTEGER DEFAULT 0,
+                    stars_available INTEGER DEFAULT 10, last_star_reset DATE DEFAULT (date('now')),
+                    timetec_id TEXT DEFAULT NULL, created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+                    updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
+                );
+                CREATE TABLE IF NOT EXISTS star_transactions (
+                    id TEXT PRIMARY KEY, from_user_id TEXT NOT NULL, to_user_id TEXT NOT NULL,
+                    stars INTEGER NOT NULL CHECK(stars > 0 AND stars <= 10), message TEXT NOT NULL,
+                    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+                    FOREIGN KEY (from_user_id) REFERENCES users(id) ON DELETE CASCADE,
+                    FOREIGN KEY (to_user_id) REFERENCES users(id) ON DELETE CASCADE
+                );
+                CREATE TABLE IF NOT EXISTS rewards (
+                    id TEXT PRIMARY KEY, name TEXT NOT NULL, description TEXT NOT NULL,
+                    star_cost INTEGER NOT NULL CHECK(star_cost >= 0), image TEXT DEFAULT NULL,
+                    is_purchasable INTEGER DEFAULT 1, is_automatic INTEGER DEFAULT 0,
+                    automatic_threshold INTEGER DEFAULT NULL, is_active INTEGER DEFAULT 1,
+                    created_at DATETIME DEFAULT CURRENT_TIMESTAMP, updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
+                );
+                CREATE TABLE IF NOT EXISTS redeemed_rewards (
+                    id TEXT PRIMARY KEY, user_id TEXT NOT NULL, reward_id TEXT NOT NULL,
+                    stars_spent INTEGER NOT NULL, status TEXT DEFAULT 'pending' CHECK(status IN ('pending', 'approved', 'delivered', 'rejected')),
+                    redeemed_at DATETIME DEFAULT CURRENT_TIMESTAMP, processed_at DATETIME DEFAULT NULL,
+                    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+                    FOREIGN KEY (reward_id) REFERENCES rewards(id) ON DELETE CASCADE
+                );
+                CREATE TABLE IF NOT EXISTS anonymous_feedback (
+                    id TEXT PRIMARY KEY, category TEXT DEFAULT 'general', message TEXT NOT NULL,
+                    is_read INTEGER DEFAULT 0, created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+                );
+                CREATE TABLE IF NOT EXISTS practices (
+                    id TEXT PRIMARY KEY, name TEXT NOT NULL UNIQUE, location TEXT NOT NULL,
+                    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+                );
+                CREATE TABLE IF NOT EXISTS user_consents (
+                    id TEXT PRIMARY KEY, user_id TEXT NOT NULL, consent_type TEXT NOT NULL,
+                    consent_version TEXT DEFAULT '1.0', granted INTEGER DEFAULT 1,
+                    granted_at DATETIME DEFAULT CURRENT_TIMESTAMP, revoked_at DATETIME DEFAULT NULL,
+                    ip_address TEXT DEFAULT NULL, FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+                );
+                CREATE TABLE IF NOT EXISTS audit_log (
+                    id TEXT PRIMARY KEY, user_id TEXT DEFAULT NULL, action TEXT NOT NULL,
+                    resource_type TEXT NOT NULL, resource_id TEXT DEFAULT NULL, details TEXT DEFAULT NULL,
+                    ip_address TEXT DEFAULT NULL, created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+                );
+                CREATE TABLE IF NOT EXISTS security_events (
+                    id TEXT PRIMARY KEY, event_type TEXT NOT NULL,
+                    severity TEXT DEFAULT 'info' CHECK(severity IN ('info', 'warning', 'critical')),
+                    details TEXT DEFAULT NULL, ip_address TEXT DEFAULT NULL, user_agent TEXT DEFAULT NULL,
+                    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+                );
+                CREATE TABLE IF NOT EXISTS deletion_requests (
+                    id TEXT PRIMARY KEY, user_id TEXT NOT NULL,
+                    status TEXT DEFAULT 'pending' CHECK(status IN ('pending', 'processing', 'completed', 'rejected')),
+                    requested_at DATETIME DEFAULT CURRENT_TIMESTAMP, completed_at DATETIME DEFAULT NULL,
+                    FOREIGN KEY (user_id) REFERENCES users(id)
+                );
+                CREATE TABLE IF NOT EXISTS greeting_cards (
+                    id TEXT PRIMARY KEY, user_id TEXT NOT NULL, milestone INTEGER NOT NULL,
+                    sent_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+                    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+                );
+                `;
+                const statements = createTablesSQL.split(';').filter(s => s.trim());
+                for (const statement of statements) {
+                    if (statement.trim()) await dbRun(statement);
+                }
+                console.log('✅ Datenbank-Tabellen erstellt');
+            }
+        } catch (initErr) {
+            console.error('⚠️ Auto-Init Warnung:', initErr.message);
+        }
 
         // Server starten
         app.listen(PORT, () => {

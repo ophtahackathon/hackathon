@@ -27,7 +27,7 @@ CREATE TABLE IF NOT EXISTS users (
     bio TEXT DEFAULT '',
     practice_name TEXT NOT NULL,
     practice_location TEXT NOT NULL,
-    role TEXT DEFAULT 'user' CHECK(role IN ('user', 'admin')),
+    role TEXT DEFAULT 'user' CHECK(role IN ('user', 'admin', 'dpo')),
     stars_received INTEGER DEFAULT 0,
     stars_given_this_month INTEGER DEFAULT 0,
     stars_available INTEGER DEFAULT 10,
@@ -103,6 +103,52 @@ CREATE TABLE IF NOT EXISTS practices (
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 
+-- GDPR: Einwilligungs-Tracking (Art. 7 DSGVO)
+CREATE TABLE IF NOT EXISTS user_consents (
+    id TEXT PRIMARY KEY,
+    user_id TEXT NOT NULL,
+    consent_type TEXT NOT NULL,
+    consent_version TEXT DEFAULT '1.0',
+    granted INTEGER DEFAULT 1,
+    granted_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    revoked_at DATETIME DEFAULT NULL,
+    ip_address TEXT DEFAULT NULL,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+-- GDPR: Audit-Log (Art. 5 Abs. 2 / Art. 30 DSGVO)
+CREATE TABLE IF NOT EXISTS audit_log (
+    id TEXT PRIMARY KEY,
+    user_id TEXT DEFAULT NULL,
+    action TEXT NOT NULL,
+    resource_type TEXT NOT NULL,
+    resource_id TEXT DEFAULT NULL,
+    details TEXT DEFAULT NULL,
+    ip_address TEXT DEFAULT NULL,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+-- GDPR: Sicherheitsereignisse (Art. 33/34 DSGVO)
+CREATE TABLE IF NOT EXISTS security_events (
+    id TEXT PRIMARY KEY,
+    event_type TEXT NOT NULL,
+    severity TEXT DEFAULT 'info' CHECK(severity IN ('info', 'warning', 'critical')),
+    details TEXT DEFAULT NULL,
+    ip_address TEXT DEFAULT NULL,
+    user_agent TEXT DEFAULT NULL,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+-- GDPR: Datenlöschungsanfragen (Art. 17 DSGVO)
+CREATE TABLE IF NOT EXISTS deletion_requests (
+    id TEXT PRIMARY KEY,
+    user_id TEXT NOT NULL,
+    status TEXT DEFAULT 'pending' CHECK(status IN ('pending', 'processing', 'completed', 'rejected')),
+    requested_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    completed_at DATETIME DEFAULT NULL,
+    FOREIGN KEY (user_id) REFERENCES users(id)
+);
+
 -- Indizes für bessere Performance
 CREATE INDEX IF NOT EXISTS idx_star_transactions_to_user ON star_transactions(to_user_id);
 CREATE INDEX IF NOT EXISTS idx_star_transactions_from_user ON star_transactions(from_user_id);
@@ -110,6 +156,11 @@ CREATE INDEX IF NOT EXISTS idx_star_transactions_created ON star_transactions(cr
 CREATE INDEX IF NOT EXISTS idx_users_practice ON users(practice_name);
 CREATE INDEX IF NOT EXISTS idx_redeemed_rewards_user ON redeemed_rewards(user_id);
 CREATE INDEX IF NOT EXISTS idx_redeemed_rewards_status ON redeemed_rewards(status);
+CREATE INDEX IF NOT EXISTS idx_audit_log_user ON audit_log(user_id);
+CREATE INDEX IF NOT EXISTS idx_audit_log_created ON audit_log(created_at);
+CREATE INDEX IF NOT EXISTS idx_security_events_type ON security_events(event_type);
+CREATE INDEX IF NOT EXISTS idx_security_events_created ON security_events(created_at);
+CREATE INDEX IF NOT EXISTS idx_user_consents_user ON user_consents(user_id);
 `;
 
 /**

@@ -8,8 +8,9 @@
 
 const bcrypt = require('bcryptjs');
 const { v4: uuidv4 } = require('uuid');
-const { dbGet, dbRun } = require('../models/database');
+const { dbGet, dbRun, dbAll } = require('../models/database');
 const { generateToken, generateRefreshToken } = require('../middleware/auth');
+const { createAuditLog, createSecurityEvent } = require('../middleware/auditLog');
 
 /**
  * Benutzerregistrierung
@@ -17,7 +18,15 @@ const { generateToken, generateRefreshToken } = require('../middleware/auth');
  */
 async function register(req, res) {
     try {
-        const { email, password, firstName, lastName, practiceName, practiceLocation, bio } = req.body;
+        const { email, password, firstName, lastName, practiceName, practiceLocation, bio, privacyConsent, dataProcessingConsent } = req.body;
+
+        // DSGVO Art. 7: Einwilligung prüfen
+        if (!privacyConsent || !dataProcessingConsent) {
+            return res.status(400).json({
+                success: false,
+                message: 'Sie müssen der Datenschutzerklärung und der Datenverarbeitung zustimmen.'
+            });
+        }
 
         // Prüfen ob E-Mail bereits existiert
         const existingUser = await dbGet('SELECT id FROM users WHERE email = ?', [email.toLowerCase()]);
@@ -99,20 +108,40 @@ async function login(req, res) {
         );
 
         if (!user) {
+            await createSecurityEvent('LOGIN_FAILED', 'warning', `Unbekannte E-Mail: ${email}`, req.ip, req.get('User-Agent'));
             return res.status(401).json({
                 success: false,
                 message: 'Ungültige E-Mail-Adresse oder Passwort.'
             });
         }
 
+        // Account-Lockout prüfen: Max 5 fehlgeschlagene Versuche in 15 Min
+        const recentFailures = await dbAll(
+            `SELECT COUNT(*) as count FROM security_events 
+             WHERE event_type = 'LOGIN_FAILED' AND ip_address = ? 
+             AND created_at > datetime('now', '-15 minutes')`,
+            [req.ip]
+        );
+        if (recentFailures[0]?.count >= 5) {
+            await createSecurityEvent('ACCOUNT_LOCKOUT', 'critical', `IP gesperrt nach 5 Fehlversuchen`, req.ip, req.get('User-Agent'));
+            return res.status(429).json({
+                success: false,
+                message: 'Zu viele fehlgeschlagene Anmeldeversuche. Bitte warten Sie 15 Minuten.'
+            });
+        }
+
         // Passwort überprüfen
         const isValidPassword = await bcrypt.compare(password, user.password_hash);
         if (!isValidPassword) {
+            await createSecurityEvent('LOGIN_FAILED', 'warning', `Falsches Passwort für: ${email}`, req.ip, req.get('User-Agent'));
             return res.status(401).json({
                 success: false,
                 message: 'Ungültige E-Mail-Adresse oder Passwort.'
             });
         }
+
+        // Erfolgreichen Login loggen
+        await createAuditLog(user.id, 'LOGIN_SUCCESS', 'auth', null, null, req.ip);
 
         // Monatliches Sterne-Reset prüfen
         await checkAndResetMonthlyStars(user);

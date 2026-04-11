@@ -101,4 +101,37 @@ export const feedbackAPI = {
   delete: (id) => api.delete(`/feedback/admin/${id}`)
 };
 
+// GDPR/DSGVO-API (Art. 15-22 DSGVO)
+export const gdprAPI = {
+  getPrivacyInfo: () => api.get('/gdpr/privacy-info'),
+  getConsents: () => api.get('/gdpr/consent'),
+  updateConsent: (data) => api.post('/gdpr/consent', data),
+  exportData: () => api.get('/gdpr/export'),
+  deleteAccount: (data) => api.delete('/gdpr/account', { data })
+};
+
+// Settings-API (DSGVO-Einstellungen, Compliance)
+export const settingsAPI = {
+  getAll: () => api.get('/settings'),
+  getByCategory: (category) => api.get(`/settings/category/${category}`),
+  update: (data) => api.put('/settings', data),
+  getCompliance: () => api.get('/settings/compliance'),
+  updateCompliance: (id, data) => api.put(`/settings/compliance/${id}`, data),
+  getPublicPrivacy: () => api.get('/settings/public/privacy'),
+};
+
+// TimeTec-API
+export const timetecAPI = {
+  getStatus: () => api.get('/timetec/status'),
+  testConnection: () => api.get('/timetec/test-connection'),
+  getEmployees: () => api.get('/timetec/employees'),
+  syncEmployees: (data) => api.post('/timetec/sync/employees', data),
+  getDepartments: () => api.get('/timetec/departments'),
+  syncDepartments: (data) => api.post('/timetec/sync/departments', data),
+  getLeaveTypes: () => api.get('/timetec/leave-types'),
+  requestLeave: (data) => api.post('/timetec/leave/request', data),
+  getLeaveBalance: (userId, year) => api.get(`/timetec/leave/balance/${userId}`, { params: { year } }),
+  getAttendance: (userId, startDate, endDate) => api.get(`/timetec/attendance/${userId}`, { params: { startDate, endDate } })
+};
+
 export default api;

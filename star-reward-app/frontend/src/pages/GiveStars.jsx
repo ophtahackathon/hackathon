@@ -64,20 +64,20 @@ export default function GiveStars() {
 
   return (
     <div className="max-w-2xl mx-auto">
-      <div className="bg-white rounded-2xl shadow-sm p-6">
-        <div className="flex items-center gap-3 mb-6">
-          <div className="w-12 h-12 rounded-full gradient-primary flex items-center justify-center">
-            <Star className="h-6 w-6 text-white" fill="currentColor" />
+      <div className="bg-white rounded-2xl shadow-sm p-4 md:p-6">
+        <div className="flex items-center gap-3 mb-5 md:mb-6">
+          <div className="w-10 h-10 md:w-12 md:h-12 rounded-full gradient-primary flex items-center justify-center flex-shrink-0">
+            <Star className="h-5 w-5 md:h-6 md:w-6 text-white" fill="currentColor" />
           </div>
           <div>
-            <h1 className="text-xl font-bold">Sterne vergeben</h1>
+            <h1 className="text-lg md:text-xl font-bold">Sterne vergeben</h1>
             <p className="text-sm text-gray-500">
               Sie haben noch <span className="font-semibold text-primary-600">{user?.starsAvailable || 0}</span> Sterne diesen Monat
             </p>
           </div>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-6">
+        <form onSubmit={handleSubmit} className="space-y-5 md:space-y-6">
           {/* Benutzersuche */}
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">Kollege auswählen</label>
@@ -146,7 +146,7 @@ export default function GiveStars() {
           {/* Sterne-Auswahl */}
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">Anzahl Sterne</label>
-            <div className="flex gap-2">
+            <div className="flex gap-1.5 md:gap-2">
               {[1, 2, 3, 4, 5].map((n) => (
                 <button
                   key={n}
@@ -154,7 +154,7 @@ export default function GiveStars() {
                   onClick={() => setStars(n)}
                   disabled={n > (user?.starsAvailable || 0)}
                   className={`
-                    flex-1 py-3 rounded-lg border-2 transition-all
+                    flex-1 py-2.5 md:py-3 rounded-xl border-2 transition-all
                     ${stars === n 
                       ? 'border-primary-500 bg-primary-50' 
                       : 'border-gray-200 hover:border-gray-300'}
@@ -163,7 +163,7 @@ export default function GiveStars() {
                 >
                   <div className="flex justify-center">
                     {Array.from({ length: n }).map((_, i) => (
-                      <Star key={i} className="h-5 w-5 text-yellow-500" fill="currentColor" />
+                      <Star key={i} className="h-4 w-4 md:h-5 md:w-5 text-yellow-500" fill="currentColor" />
                     ))}
                   </div>
                 </button>
@@ -188,10 +188,10 @@ export default function GiveStars() {
           </div>
 
           {/* Senden */}
-          <button
+            <button
             type="submit"
             disabled={loading || !selectedUser || !message}
-            className="w-full py-4 gradient-primary text-white font-semibold rounded-lg hover:opacity-90 disabled:opacity-50 flex items-center justify-center gap-2"
+            className="w-full py-3.5 md:py-4 gradient-primary text-white font-semibold rounded-xl hover:opacity-90 disabled:opacity-50 flex items-center justify-center gap-2 text-base"
           >
             {loading ? (
               'Wird gesendet...'

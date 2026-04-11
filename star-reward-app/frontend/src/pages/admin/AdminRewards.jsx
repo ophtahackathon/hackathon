@@ -61,19 +61,19 @@ export default function AdminRewards() {
 
   return (
     <div className="space-y-6">
-      <div className="flex justify-between items-center">
-        <h1 className="text-2xl font-bold">Belohnungen verwalten</h1>
-        <button onClick={() => { setEditReward(null); setForm({ name: '', description: '', starCost: 10, isPurchasable: true }); setShowModal(true); }} className="px-4 py-2 bg-primary-500 text-white rounded-lg flex items-center gap-2">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+        <h1 className="text-xl md:text-2xl font-bold">Belohnungen verwalten</h1>
+        <button onClick={() => { setEditReward(null); setForm({ name: '', description: '', starCost: 10, isPurchasable: true }); setShowModal(true); }} className="w-full sm:w-auto px-4 py-3 sm:py-2 bg-primary-500 text-white rounded-xl sm:rounded-lg flex items-center justify-center gap-2">
           <Plus className="h-5 w-5" /> Neue Belohnung
         </button>
       </div>
 
-      <div className="grid md:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
         {rewards.map((r) => (
-          <div key={r.id} className="bg-white rounded-xl p-5 shadow-sm">
+          <div key={r.id} className="bg-white rounded-xl p-4 md:p-5 shadow-sm">
             <div className="flex items-start justify-between">
-              <div className="flex items-start gap-3">
-                <div className="w-12 h-12 rounded-lg bg-purple-100 flex items-center justify-center">
+              <div className="flex items-start gap-3 min-w-0">
+                <div className="w-10 h-10 md:w-12 md:h-12 rounded-lg bg-purple-100 flex items-center justify-center flex-shrink-0">
                   <Gift className="h-6 w-6 text-purple-600" />
                 </div>
                 <div>
@@ -86,9 +86,9 @@ export default function AdminRewards() {
                   </div>
                 </div>
               </div>
-              <div className="flex gap-2">
-                <button onClick={() => openEdit(r)} className="p-2 hover:bg-gray-100 rounded"><Edit2 className="h-4 w-4" /></button>
-                <button onClick={() => handleDelete(r.id)} className="p-2 hover:bg-red-50 text-red-500 rounded"><Trash2 className="h-4 w-4" /></button>
+              <div className="flex gap-1 flex-shrink-0">
+                <button onClick={() => openEdit(r)} className="p-2 hover:bg-gray-100 rounded-lg"><Edit2 className="h-4 w-4" /></button>
+                <button onClick={() => handleDelete(r.id)} className="p-2 hover:bg-red-50 text-red-500 rounded-lg"><Trash2 className="h-4 w-4" /></button>
               </div>
             </div>
           </div>

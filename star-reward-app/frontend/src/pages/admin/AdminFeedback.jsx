@@ -66,8 +66,8 @@ export default function AdminFeedback() {
 
   return (
     <div className="space-y-6">
-      <div className="flex justify-between items-center">
-        <h1 className="text-2xl font-bold">Anonymes Feedback</h1>
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+        <h1 className="text-xl md:text-2xl font-bold">Anonymes Feedback</h1>
         <button onClick={handleMarkAllRead} className="text-sm text-primary-600 hover:underline">
           Alle als gelesen markieren
         </button>
@@ -75,22 +75,22 @@ export default function AdminFeedback() {
 
       {/* Filter */}
       <div className="flex gap-2">
-        <button onClick={() => setFilter('all')} className={`px-4 py-2 rounded-lg text-sm ${filter === 'all' ? 'bg-primary-500 text-white' : 'bg-white'}`}>
+        <button onClick={() => setFilter('all')} className={`flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-sm ${filter === 'all' ? 'bg-primary-500 text-white' : 'bg-white'}`}>
           Alle
         </button>
-        <button onClick={() => setFilter('unread')} className={`px-4 py-2 rounded-lg text-sm ${filter === 'unread' ? 'bg-primary-500 text-white' : 'bg-white'}`}>
+        <button onClick={() => setFilter('unread')} className={`flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-sm ${filter === 'unread' ? 'bg-primary-500 text-white' : 'bg-white'}`}>
           Ungelesen
         </button>
       </div>
 
       {/* Liste */}
-      <div className="space-y-4">
+      <div className="space-y-3 md:space-y-4">
         {feedback.length === 0 ? (
           <p className="text-center text-gray-500 py-8">Kein Feedback vorhanden.</p>
         ) : (
           feedback.map((f) => (
-            <div key={f.id} className={`bg-white rounded-xl p-5 shadow-sm ${!f.isRead ? 'border-l-4 border-primary-500' : ''}`}>
-              <div className="flex items-start justify-between mb-3">
+            <div key={f.id} className={`bg-white rounded-xl p-4 md:p-5 shadow-sm ${!f.isRead ? 'border-l-4 border-primary-500' : ''}`}>
+              <div className="flex flex-wrap items-start justify-between gap-2 mb-3">
                 <div className="flex items-center gap-2">
                   <span className="text-xs bg-gray-100 px-2 py-1 rounded">{categoryNames[f.category] || f.category}</span>
                   {!f.isRead && <span className="text-xs bg-primary-100 text-primary-700 px-2 py-1 rounded">Neu</span>}

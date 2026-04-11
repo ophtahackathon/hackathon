@@ -37,27 +37,27 @@ export default function Leaderboard() {
     <div className="max-w-2xl mx-auto">
       <div className="bg-white rounded-2xl shadow-sm">
         {/* Header */}
-        <div className="p-6 border-b">
-          <div className="flex items-center gap-3 mb-4">
-            <Trophy className="h-8 w-8 text-yellow-500" />
-            <h1 className="text-xl font-bold">Rangliste</h1>
+        <div className="p-4 md:p-6 border-b">
+          <div className="flex items-center gap-3 mb-3 md:mb-4">
+            <Trophy className="h-6 w-6 md:h-8 md:w-8 text-yellow-500" />
+            <h1 className="text-lg md:text-xl font-bold">Rangliste</h1>
           </div>
           
           {/* Filter */}
           <div className="flex gap-2">
             <button
               onClick={() => setType('received')}
-              className={`px-4 py-2 rounded-lg text-sm font-medium
+              className={`flex-1 sm:flex-none px-3 md:px-4 py-2.5 rounded-xl text-xs md:text-sm font-medium
                 ${type === 'received' ? 'bg-primary-500 text-white' : 'bg-gray-100 text-gray-600'}`}
             >
-              Meiste Sterne erhalten
+              Meiste erhalten
             </button>
             <button
               onClick={() => setType('given')}
-              className={`px-4 py-2 rounded-lg text-sm font-medium
+              className={`flex-1 sm:flex-none px-3 md:px-4 py-2.5 rounded-xl text-xs md:text-sm font-medium
                 ${type === 'given' ? 'bg-primary-500 text-white' : 'bg-gray-100 text-gray-600'}`}
             >
-              Meiste Sterne vergeben
+              Meiste vergeben
             </button>
           </div>
         </div>
@@ -70,8 +70,8 @@ export default function Leaderboard() {
         ) : (
           <div className="divide-y">
             {leaderboard.map((user) => (
-              <div key={user.id} className={`p-4 flex items-center gap-4 ${user.rank <= 3 ? 'bg-yellow-50' : ''}`}>
-                <div className="w-8">{getRankIcon(user.rank)}</div>
+              <div key={user.id} className={`p-3 md:p-4 flex items-center gap-3 md:gap-4 ${user.rank <= 3 ? 'bg-yellow-50' : ''}`}>
+                <div className="w-6 md:w-8 flex-shrink-0">{getRankIcon(user.rank)}</div>
                 <div className="w-10 h-10 rounded-full bg-primary-100 flex items-center justify-center">
                   {user.profileImage ? (
                     <img src={user.profileImage} alt="" className="w-10 h-10 rounded-full object-cover" />

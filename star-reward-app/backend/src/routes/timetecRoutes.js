@@ -10,7 +10,7 @@
 const express = require('express');
 const router = express.Router();
 const timetecController = require('../controllers/timetecController');
-const { authenticate, requireAdmin } = require('../middleware/auth');
+const { authenticateToken: authenticate, requireAdmin } = require('../middleware/auth');
 
 // ==========================================
 // ÖFFENTLICHE ENDPUNKTE (mit Auth)

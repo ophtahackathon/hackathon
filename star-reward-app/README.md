@@ -45,7 +45,38 @@ Ein vollständiges Web-basiertes Belohnungssystem für Mitarbeiter, das gegensei
 - Node.js 18+
 - npm oder yarn
 
-### Backend starten
+### Schnellstart (Backend + Frontend gleichzeitig)
+
+```bash
+cd star-reward-app
+
+# Alle Abhängigkeiten installieren (Root, Backend & Frontend)
+npm install
+npm run install:all
+
+# Datenbank initialisieren (erstellt Admin-User und Belohnungen)
+cd backend && npm run init-db && cd ..
+
+# Backend + Frontend im Entwicklungsmodus starten
+npm run dev
+```
+
+Das startet **beide Server gleichzeitig** in einem Terminal:
+- 🖥️ **Frontend**: http://localhost:3000
+- ⚙️ **Backend API**: http://localhost:3001
+
+### Verfügbare npm-Befehle (Root-Verzeichnis)
+
+| Befehl | Beschreibung |
+|--------|-------------|
+| `npm run dev` | Startet Backend (nodemon) + Frontend (vite) im **Entwicklungsmodus** |
+| `npm start` | Startet Backend (node) + Frontend (vite preview) im **Produktionsmodus** |
+| `npm run install:all` | Installiert Abhängigkeiten für Backend und Frontend |
+| `npm run build` | Baut das Frontend für Produktion |
+| `npm run backend:dev` | Startet nur das Backend (mit nodemon) |
+| `npm run frontend:dev` | Startet nur das Frontend (mit vite) |
+
+### Backend einzeln starten
 
 ```bash
 cd star-reward-app/backend
@@ -62,7 +93,7 @@ npm start
 
 Der Backend-Server läuft auf **http://localhost:3001**
 
-### Frontend starten
+### Frontend einzeln starten
 
 ```bash
 cd star-reward-app/frontend

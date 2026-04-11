@@ -6,6 +6,15 @@
 body {
   @apply bg-gray-50 text-gray-900 min-h-screen;
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Prevent horizontal overflow on mobile */
+html, body {
+  overflow-x: hidden;
+  max-width: 100vw;
 }
 
 /* Sterne-Animation */
@@ -18,9 +27,25 @@ body {
   animation: starPulse 0.5s ease-in-out;
 }
 
+/* Slide down animation for mobile menu */
+@keyframes slideDown {
+  from { transform: translateY(-10px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.animate-slide-down {
+  animation: slideDown 0.2s ease-out;
+}
+
 /* Karten-Hover-Effekt */
 .card-hover {
-  @apply transition-all duration-200 hover:shadow-lg hover:-translate-y-1;
+  @apply transition-all duration-200;
+}
+
+@media (hover: hover) {
+  .card-hover:hover {
+    @apply shadow-lg -translate-y-1;
+  }
 }
 
 /* Gradient für Header */
@@ -32,4 +57,107 @@ body {
 .scroll-container {
   -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
+}
+
+/* Safe area for bottom navigation (iPhone notch etc.) */
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Mobile-responsive tables */
+@layer components {
+  .mobile-table-container {
+    @apply w-full overflow-x-auto -mx-4 px-4;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .mobile-table-container table {
+    @apply min-w-full;
+  }
+
+  /* Card-style tables on mobile */
+  @media (max-width: 768px) {
+    .mobile-card-table thead {
+      @apply hidden;
+    }
+    
+    .mobile-card-table tbody tr {
+      @apply block bg-white rounded-xl shadow-sm mb-3 p-4 border;
+    }
+    
+    .mobile-card-table tbody td {
+      @apply block text-sm py-1 px-0;
+    }
+    
+    .mobile-card-table tbody td::before {
+      content: attr(data-label);
+      @apply font-semibold text-gray-500 text-xs block;
+    }
+  }
+
+  /* Touch-friendly buttons */
+  .btn-touch {
+    @apply min-h-[44px] min-w-[44px];
+  }
+
+  /* Responsive form inputs */
+  .input-mobile {
+    @apply w-full px-3 py-3 text-base rounded-xl border border-gray-300 
+           focus:ring-2 focus:ring-primary-500 focus:border-primary-500 
+           transition-colors;
+    font-size: 16px; /* Prevents iOS zoom on focus */
+  }
+
+  /* Full-width buttons on mobile */
+  .btn-mobile {
+    @apply w-full sm:w-auto px-6 py-3 rounded-xl font-medium 
+           transition-all duration-200 text-center inline-flex 
+           items-center justify-center gap-2;
+    min-height: 48px;
+  }
+
+  .btn-primary {
+    @apply btn-mobile bg-amber-500 text-white hover:bg-amber-600 
+           active:bg-amber-700 shadow-sm;
+  }
+
+  .btn-secondary {
+    @apply btn-mobile bg-gray-100 text-gray-700 hover:bg-gray-200 
+           active:bg-gray-300;
+  }
+}
+
+/* Responsive grid helper */
+.responsive-grid {
+  @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4;
+}
+
+/* Mobile page title */
+.page-title {
+  @apply text-xl md:text-2xl lg:text-3xl font-bold text-gray-900;
+}
+
+.page-subtitle {
+  @apply text-sm md:text-base text-gray-500 mt-1;
+}
+
+/* Responsive card */
+.card {
+  @apply bg-white rounded-xl shadow-sm border border-gray-100 p-4 md:p-6;
+}
+
+/* Form group spacing */
+.form-group {
+  @apply space-y-1.5;
+}
+
+.form-label {
+  @apply block text-sm font-medium text-gray-700;
+}
+
+/* Make all inputs 16px on mobile to prevent zoom */
+@media (max-width: 768px) {
+  input, select, textarea {
+    font-size: 16px !important;
+  }
 }

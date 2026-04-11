@@ -59,7 +59,7 @@ const registerValidation = [
         .withMessage('Vorname ist erforderlich.')
         .isLength({ min: 2, max: 50 })
         .withMessage('Vorname muss zwischen 2 und 50 Zeichen lang sein.')
-        .matches(/^[a-zA-ZäöüÄÖÜß\s-]+$/)
+        .matches(/^[\p{L}\s-]+$/u)
         .withMessage('Vorname darf nur Buchstaben, Leerzeichen und Bindestriche enthalten.'),
     
     body('lastName')
@@ -68,7 +68,7 @@ const registerValidation = [
         .withMessage('Nachname ist erforderlich.')
         .isLength({ min: 2, max: 50 })
         .withMessage('Nachname muss zwischen 2 und 50 Zeichen lang sein.')
-        .matches(/^[a-zA-ZäöüÄÖÜß\s-]+$/)
+        .matches(/^[\p{L}\s-]+$/u)
         .withMessage('Nachname darf nur Buchstaben, Leerzeichen und Bindestriche enthalten.'),
     
     body('practiceName')
@@ -133,35 +133,35 @@ const giveStarsValidation = [
  */
 const updateProfileValidation = [
     body('firstName')
-        .optional()
+        .optional({ values: 'falsy' })
         .trim()
         .isLength({ min: 2, max: 50 })
         .withMessage('Vorname muss zwischen 2 und 50 Zeichen lang sein.')
-        .matches(/^[a-zA-ZäöüÄÖÜß\s-]+$/)
+        .matches(/^[\p{L}\s-]+$/u)
         .withMessage('Vorname darf nur Buchstaben, Leerzeichen und Bindestriche enthalten.'),
     
     body('lastName')
-        .optional()
+        .optional({ values: 'falsy' })
         .trim()
         .isLength({ min: 2, max: 50 })
         .withMessage('Nachname muss zwischen 2 und 50 Zeichen lang sein.')
-        .matches(/^[a-zA-ZäöüÄÖÜß\s-]+$/)
+        .matches(/^[\p{L}\s-]+$/u)
         .withMessage('Nachname darf nur Buchstaben, Leerzeichen und Bindestriche enthalten.'),
     
     body('bio')
-        .optional()
+        .optional({ values: 'falsy' })
         .trim()
         .isLength({ max: 500 })
         .withMessage('Bio darf maximal 500 Zeichen lang sein.'),
     
     body('practiceName')
-        .optional()
+        .optional({ values: 'falsy' })
         .trim()
         .isLength({ max: 100 })
         .withMessage('Praxisname darf maximal 100 Zeichen lang sein.'),
     
     body('practiceLocation')
-        .optional()
+        .optional({ values: 'falsy' })
         .trim()
         .isLength({ max: 100 })
         .withMessage('Standort darf maximal 100 Zeichen lang sein.'),

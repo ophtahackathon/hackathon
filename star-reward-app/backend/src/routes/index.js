@@ -17,6 +17,8 @@ const usersRoutes = require('./usersRoutes');
 const adminRoutes = require('./adminRoutes');
 const feedbackRoutes = require('./feedbackRoutes');
 const timetecRoutes = require('./timetecRoutes');
+const gdprRoutes = require('./gdprRoutes');
+const settingsRoutes = require('./settingsRoutes');
 
 // Routen registrieren
 router.use('/auth', authRoutes);
@@ -26,6 +28,8 @@ router.use('/users', usersRoutes);
 router.use('/admin', adminRoutes);
 router.use('/feedback', feedbackRoutes);
 router.use('/timetec', timetecRoutes);
+router.use('/gdpr', gdprRoutes);
+router.use('/settings', settingsRoutes);
 
 // Health-Check Endpunkt
 router.get('/health', (req, res) => {

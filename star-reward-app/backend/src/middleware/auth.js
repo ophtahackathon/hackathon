@@ -161,6 +161,7 @@ module.exports = {
     generateToken,
     generateRefreshToken,
     authenticateToken,
+    authenticate: authenticateToken,
     requireAdmin,
     optionalAuth
 };
