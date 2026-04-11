@@ -32,6 +32,7 @@ CREATE TABLE IF NOT EXISTS users (
     stars_given_this_month INTEGER DEFAULT 0,
     stars_available INTEGER DEFAULT 10,
     last_star_reset DATE DEFAULT (date('now')),
+    timetec_id TEXT DEFAULT NULL,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
 );

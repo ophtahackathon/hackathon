@@ -16,6 +16,7 @@ const rewardsRoutes = require('./rewardsRoutes');
 const usersRoutes = require('./usersRoutes');
 const adminRoutes = require('./adminRoutes');
 const feedbackRoutes = require('./feedbackRoutes');
+const timetecRoutes = require('./timetecRoutes');
 
 // Routen registrieren
 router.use('/auth', authRoutes);
@@ -24,6 +25,7 @@ router.use('/rewards', rewardsRoutes);
 router.use('/users', usersRoutes);
 router.use('/admin', adminRoutes);
 router.use('/feedback', feedbackRoutes);
+router.use('/timetec', timetecRoutes);
 
 // Health-Check Endpunkt
 router.get('/health', (req, res) => {
