@@ -25,6 +25,9 @@ const apiRoutes = require('./routes');
 const app = express();
 const PORT = process.env.PORT || 3001;
 
+// Trust proxy für korrektes Rate Limiting hinter Reverse Proxy
+app.set('trust proxy', 1);
+
 // ==========================================
 // SICHERHEITS-MIDDLEWARE
 // ==========================================
@@ -106,6 +109,18 @@ app.use('/uploads', express.static(uploadsDir));
 // ==========================================
 // API-ROUTEN
 // ==========================================
+
+// Root-Endpunkt für direkte Backend-Zugriffe
+app.get('/', (req, res) => {
+    res.json({
+        success: true,
+        message: 'StarReward Backend API Server',
+        version: '1.0.0',
+        api: '/api',
+        health: '/api/health',
+        documentation: 'Bitte verwenden Sie /api als Basis-URL für alle API-Aufrufe.'
+    });
+});
 
 app.use('/api', apiRoutes);
 

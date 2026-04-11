@@ -75,11 +75,19 @@ npm run dev
 
 Die Anwendung ist unter **http://localhost:3000** erreichbar.
 
-## 👤 Standard-Admin-Account
+## 👤 Standard-Accounts
 
-Nach der Datenbank-Initialisierung:
-- **E-Mail**: admin@starreward.de
-- **Passwort**: Admin123!
+Nach der Datenbank-Initialisierung (`npm run init-db`) stehen folgende Accounts zur Verfügung:
+
+### Admin-Account
+- **E-Mail**: `jan.jerrentrup@praxis.de`
+- **Passwort**: `Admin123!Sicher`
+- **Rolle**: Administrator (voller Zugriff)
+
+### Test-Benutzer
+- **E-Mail**: `test@test.de`
+- **Passwort**: `test123`
+- **Rolle**: Normaler Benutzer
 
 ## 📁 Projektstruktur
 

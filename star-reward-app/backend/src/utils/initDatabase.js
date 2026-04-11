@@ -263,6 +263,26 @@ async function initializeDatabase() {
             console.log(`   ⏭️  Admin existiert bereits: ${adminEmail}\n`);
         }
 
+        // Test-Benutzer erstellen
+        console.log('👤 Erstelle Test-Benutzer...');
+        const testEmail = 'test@test.de';
+        const testPassword = 'test123';
+        
+        const existingTestUser = await dbGet('SELECT id FROM users WHERE email = ?', [testEmail]);
+        if (!existingTestUser) {
+            const testPasswordHash = await bcrypt.hash(testPassword, 12);
+            await dbRun(
+                `INSERT INTO users (id, email, password_hash, first_name, last_name, practice_name, practice_location, role, stars_available, stars_received) 
+                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+                [uuidv4(), testEmail, testPasswordHash, 'Test', 'Benutzer', 
+                 'Hauptpraxis Dr. Jerrentrup', 'Marburg', 'user', 10, 25]
+            );
+            console.log(`   ✅ Test-Benutzer erstellt: ${testEmail}`);
+            console.log(`   ⚠️  Passwort: ${testPassword}\n`);
+        } else {
+            console.log(`   ⏭️  Test-Benutzer existiert bereits: ${testEmail}\n`);
+        }
+
         console.log('🎉 Datenbank-Initialisierung abgeschlossen!\n');
 
     } catch (error) {
